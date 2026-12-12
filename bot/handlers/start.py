@@ -78,7 +78,7 @@ async def profile(callback: CallbackQuery):
     await callback.answer()
 
 
-@router.message(F.text.in_({"🚘 Mening avtomobillarim", "➕ Avtomobil qo‘shish", "⛽ Yoqilg‘i hisobi", "🔧 Texnik xizmat", "💰 Xarajatlar", "📅 Eslatmalar", "📊 Statistika", "🛠 Avtoservislar", "⚙️ Sozlamalar"}))
+@router.message(F.text.in_({"🚘 Mening avtomobillarim", "➕ Avtomobil qo‘shish", "⛽ Yoqilg‘i hisobi", "🔧 Texnik xizmat", "💰 Xarajatlar", "📅 Eslatmalar", "📊 Statistika", "🛠 Avtoservislar", "👥 Chatga qo‘shilish", "⚙️ Sozlamalar"}))
 async def reply_menu(message: Message):
     mapping = {
         "🚘 Mening avtomobillarim": ("🚘 Avtomobillarim", "vehicles:list"),
@@ -89,10 +89,21 @@ async def reply_menu(message: Message):
         "📅 Eslatmalar": ("📅 Eslatmalar", "reminder:list"),
         "📊 Statistika": ("📊 Statistika", "stats:main"),
         "🛠 Avtoservislar": ("🛠 Avtoservislar", "service:list"),
+        "👥 Chatga qo‘shilish": ("👥 Chatga qo‘shilish", "community:open"),
         "⚙️ Sozlamalar": ("⚙️ Profil", "profile:main"),
     }
     title, callback_data = mapping[message.text]
     from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
+    if callback_data == "community:open":
+        await message.answer(
+            "<b>👥 AVTOBOT hamjamiyati</b>",
+            reply_markup=InlineKeyboardMarkup(inline_keyboard=[
+                [InlineKeyboardButton(text="Chatga qo‘shilish", url="https://t.me/uvays_chat")],
+                [InlineKeyboardButton(text="⬅️ Bosh menyu", callback_data="menu:main")],
+            ]),
+        )
+        return
+
     await message.answer(
         f"<b>{title}</b>",
         reply_markup=InlineKeyboardMarkup(inline_keyboard=[

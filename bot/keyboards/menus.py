@@ -8,6 +8,7 @@ def main_reply_keyboard() -> ReplyKeyboardMarkup:
             [KeyboardButton(text="⛽ Yoqilg‘i hisobi"), KeyboardButton(text="🔧 Texnik xizmat")],
             [KeyboardButton(text="💰 Xarajatlar"), KeyboardButton(text="📅 Eslatmalar")],
             [KeyboardButton(text="📊 Statistika"), KeyboardButton(text="🛠 Avtoservislar")],
+            [KeyboardButton(text="👥 Chatga qo‘shilish")],
             [KeyboardButton(text="⚙️ Sozlamalar")],
         ],
         resize_keyboard=True,
@@ -22,6 +23,7 @@ def main_inline_keyboard(is_admin: bool = False) -> InlineKeyboardMarkup:
         [InlineKeyboardButton(text="⛽ Yoqilg‘i", callback_data="fuel:list"), InlineKeyboardButton(text="🔧 Texnik xizmat", callback_data="maintenance:list")],
         [InlineKeyboardButton(text="💰 Xarajatlar", callback_data="expense:list"), InlineKeyboardButton(text="📅 Eslatmalar", callback_data="reminder:list")],
         [InlineKeyboardButton(text="📊 Statistika", callback_data="stats:main"), InlineKeyboardButton(text="🛠 Avtoservislar", callback_data="service:list")],
+        [InlineKeyboardButton(text="👥 Chatga qo‘shilish", url="https://t.me/uvays_chat")],
         [InlineKeyboardButton(text="⚙️ Profil", callback_data="profile:main")],
     ]
     if is_admin:
